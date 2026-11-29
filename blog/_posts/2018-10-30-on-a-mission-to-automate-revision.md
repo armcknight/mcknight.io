@@ -8,7 +8,7 @@ author-email: andrew@tworingsoft.com
 tags: tools ruby
 ---
 
-I've [written](/blog/2017/12/17/easy-versioning-with-vrsnr-and-rake.html) a [few](/blog/2018/04/20/automatic-devpod-versioning-and-deployment-with-vrsnr.html) times now about how I've slowly automated versioning for apps, SDKs and devtools. Today I wrote a new Ruby tool to help a bit with the process: `changetag`, the newest component of my [`tworingtools`]((https://github.com/tworingsoft/tools)) [Gem](https://rubygems.org/gems/tworingtools). Let's see what I've been up to, how the process is changing, and what `changetag` does to help.
+I've [written](/blog/2017/12/17/easy-versioning-with-vrsnr-and-rake.html) a [few](/blog/2018/04/20/automatic-devpod-versioning-and-deployment-with-vrsnr.html) times now about how I've slowly automated versioning for apps, SDKs and devtools. Today I wrote a new Ruby tool to help a bit with the process: `changetag`, the newest component of my [`tworingtools`](https://github.com/tworingsoft/tools) [Gem](https://rubygems.org/gems/tworingtools). Let's see what I've been up to, how the process is changing, and what `changetag` does to help.
 
 # Keep a Changelog
 
