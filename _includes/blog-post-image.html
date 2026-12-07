@@ -39,5 +39,6 @@
 	<img id="reader-adaptable-image-{{ id }}" src="{{ include.source }}" alt="{{ include.alt }}" />
 	{% endif %}
 	<br />
-	<span class="caption">{{ include.alt }}</span>
+	{% comment %} caption, when given, is Markdown (links, `code`) and replaces alt under the image; alt stays plain text for the img tag. {% endcomment %}
+	<span class="caption">{% if include.caption %}{{ include.caption | markdownify | remove: '<p>' | remove: '</p>' | strip }}{% else %}{{ include.alt }}{% endif %}</span>
 </center>

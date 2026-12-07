@@ -13,7 +13,7 @@ I had run a Kinesis Freestyle 2 for about 6 years prior. I was already hooked on
 
 But moving to a concave ortholinear layout was a more painful neuromotor retraining process. A picture is worth a thousand words (and when you're relegated to 40 WPM, that matters even more, haha):
 
-{% include blog-post-image.html source="monkeytype-kinesis-wpm.png" alt="Crawling out of a deep dark WPM/accuracy hole with the new keyboard layout. Source: https://monkeytype.com" %}
+{% include blog-post-image.html source="monkeytype-kinesis-wpm.png" alt="Crawling out of a deep dark WPM/accuracy hole with the new keyboard layout. Source: https://monkeytype.com" caption="Crawling out of a deep dark WPM/accuracy hole with the new keyboard layout. Source: [monkeytype.com](https://monkeytype.com)" %}
 
 So, it was a few painful weeks, and there are still a few long-tail things I get caught up in, but it's mostly all good now.
 
