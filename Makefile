@@ -575,9 +575,16 @@ deploy-gh-actions: ## Run the scheduled-refresh workflow on GitHub, which deploy
 # A directory URL and its index object are cached under separate keys, so busting
 # a page usually means busting both forms — `/blog/` is not `/blog/index.html`.
 #
-# The site root, the blog index, and one post:
+# A page can bring more paths with it, in bust_with_<page> below. `blog` brings
+# the home page's two keys, since it lists recent posts, and the feed: all that
+# goes stale on a new post, so after one,
 #
-#   make bust-cache PATHS="/ /index.html /blog/ /blog/index.html /blog/2026/08/10/claude-workflow-pt.-2.html"
+#   make bust-cache blog
+#
+# It does not touch the post itself, or the tag pages and feeds that also list
+# it. A path given twice, by a page and by PATHS, is sent once. With a new post:
+#
+#   make bust-cache blog blog/2026/08/10/claude-workflow-pt.-2.html
 #
 # Everything, which counts as a single path for billing and is usually the better
 # deal than listing more than a handful:
@@ -601,8 +608,14 @@ bust-cache: ## <site> <page>... Invalidate CloudFront: pages (e.g. experience) a
 # still works, for a page this list does not show, a post's .html among them.
 built_pages = $(sort $(patsubst $(dest_$(1))/%/index.html,%,$(wildcard $(dest_$(1))/*/index.html)))
 
-# Each page's paths, then PATHS
-BUST_PATHS = $(strip $(foreach p,$(PAGES),$(if $(filter %.html,$(p)),/$(p),/$(p)/ /$(p)/index.html)) $(PATHS))
+# The paths a page brings beside its own. The blog lives on the main site only.
+bust_with_blog := / /index.html /feed.xml
+
+# The words of $(1) in order, each once
+uniq = $(if $(1),$(firstword $(1)) $(call uniq,$(filter-out $(firstword $(1)),$(1))))
+
+# Each page's paths and the paths it brings, then PATHS, each path once
+BUST_PATHS = $(strip $(call uniq,$(foreach p,$(PAGES),$(if $(filter %.html,$(p)),/$(p),/$(p)/ /$(p)/index.html) $(bust_with_$(p))) $(PATHS)))
 
 # The page words are goals too: each does nothing itself, as a site does not.
 ifneq ($(PAGES),)
@@ -610,17 +623,6 @@ ifneq ($(PAGES),)
 $(PAGES):
 	@:
 endif
-
-# Shorthand for what goes stale on every new post: the blog index's two cache
-# keys, the home page's (which lists recent posts) and the feed. Identical to:
-#
-#   make bust-cache blog PATHS="/ /index.html /feed.xml"
-#
-# The main site only: the subdomain has no blog. It does not touch the post
-# itself, or the tag pages and feeds that also list it.
-.PHONY: bust-blog-cache
-bust-blog-cache: ## Invalidate the blog index, the home page and the feed
-	$(MAKE) bust-cache home PATHS="/blog/ /blog/index.html / /index.html /feed.xml"
 
 # Lists recent invalidations newest first, with the status of each: InProgress
 # while CloudFront is still working through the edge locations, Completed once a

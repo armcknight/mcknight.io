@@ -82,13 +82,13 @@ git mv blog/_drafts/2026-08-10-title-of-the-post.md blog/_posts/
 make build
 git add -A && git commit -m "add a post"
 make deploy
-make bust-cache PATHS="/ /index.html /blog/ /blog/index.html /blog/2026/08/10/title-of-the-post.html"
+make bust-cache blog blog/2026/08/10/title-of-the-post.html
 ```
 
 The date in the filename sets the post's URL, so rename it if the draft has been
-sitting a while. Five cache keys for one post: the home page lists the three most
-recent, the blog index lists them all, each reachable in two forms, plus the post
-itself. Add `/feed.xml` if you want subscribers to see it promptly.
+sitting a while. Six cache keys for one post: the page `blog` brings the blog
+index and the home page, which lists the three most recent, each reachable in two
+forms, and the feed; the post itself is the last.
 
 To preview a draft before moving it, build with drafts included:
 
