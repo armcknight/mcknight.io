@@ -9,7 +9,7 @@ abstract: How I use my Kinesis 360 to my advantage.
 
 I bought a Kinesis Advantage360 as soon as it became generally available.
 
-I had previously run a Kinesis Freestyle 2 for about 6 years prior. I already was hooked on a split layout. Moving back to a laptop or otherwise single keyboard invites wrist discomfort in a matter of hours. Aside from ergonomics, I recall how first using the split keyboard improved my touch typing for the middle alphanumeric keys, for which I'd apparently built a habit since youth of reaching for with the wrong hand. It took about a week of suppressing the urge to reach for the Y key with my left hand, e.g.
+I had run a Kinesis Freestyle 2 for about 6 years prior. I was already hooked on a split layout. Moving back to a laptop or otherwise single keyboard invites wrist discomfort in a matter of hours. Aside from ergonomics, I recall how first using the split keyboard improved my touch typing for the middle alphanumeric keys, for which I'd apparently built a habit since youth of reaching for with the wrong hand. It took about a week of suppressing the urge to reach for the Y key with my left hand, e.g.
 
 But moving to a concave ortholinear layout was a more painful neuromotor retraining process. A picture is worth a thousand words (and when you're relegated to 40 WPM, that matters even more, haha):
 
@@ -39,6 +39,8 @@ Here's my default thumb cluster configuration:
 </table>
 
 But now that my thumb is stuck outwards at a weird angle, my right thumb cluster just gets continuously mashed while I type. So, I reprogrammed it to disable all its keys. Now I can freely mash them without worrying I'm accidentally scaling my server deployments by 100x or dropping my production db tables in a focused terminal window.
+
+# Attention: Deficit Hyperkey-programming Disorder
 
 I think I've even improved thumb cluster programming a bit. See those awesome Sentry keycaps? (Courtesy of the [2024 Spectivus employee gift](https://sentry.design/blog/the-sentry-keyboard)!) Those were set as "hyper" keys, the left one was equivalent to ⌘ ⌥ ^ and the right was ⇧ ⌘ ⌥. However, that's not an exhaustive set; just the most common ones in my workflows.
 
