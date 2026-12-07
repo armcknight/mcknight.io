@@ -44,7 +44,7 @@ But now that my thumb is stuck outwards at a weird angle, my right thumb cluster
 
 I think I've even improved thumb cluster programming a bit. See those awesome Sentry keycaps? (Courtesy of the [2024 Spectivus employee gift](https://sentry.design/blog/the-sentry-keyboard)!) Those were set as "hyper" keys, the left one was equivalent to ⌘ ⌥ ^ and the right was ⇧ ⌘ ⌥. However, that's not an exhaustive set; just the most common ones in my workflows.
 
-But now I need trashfire to act as Return. So I lost hyperkeys altogether. Reprogramming to the rescue again! The Kinesis has multiple Fn layers. So, I've mapped them thusly: fn+⌘ = ⌥ ^ (everything on the thumb cluster except ⌘ and likewise for fn+⌥ and fn+^). Then, I can simply combine each with ⇧ to get the full range of combinations.
+But now I need trashfire to act as Return. So I lost hyperkeys altogether. Reprogramming to the rescue again! The Kinesis has multiple Fn layers. So, I've mapped them thusly: fn+⌘ = ⌥ ^ (everything on the thumb cluster except ⌘ and likewise for fn+⌥ and fn+^). Fn+trashfire is all thumb cluster modifiers: ⌘ ⌥ ^. Then, I can simply combine each with ⇧ to get the full range of combinations.
 
 Here's the source containing the Kinesis textual description of the current programming:
 
