@@ -581,10 +581,17 @@ deploy-gh-actions: ## Run the scheduled-refresh workflow on GitHub, which deploy
 #
 #   make bust-cache blog
 #
-# It does not touch the post itself, or the tag pages and feeds that also list
-# it. A path given twice, by a page and by PATHS, is sent once. With a new post:
+# It does not touch the post itself. A post's .html brings the page and the feed
+# of each of its tags, which list it too, read from its source in blog/_posts/ by
+# scripts/post-tags.rb. A path given twice, by a page and by PATHS, is sent
+# once. With a new post, all that lists it:
 #
 #   make bust-cache blog blog/2026/08/10/claude-workflow-pt.-2.html
+#
+# A page can also stand for other paths in place of its own, in bust_only_<page>
+# below. `tags` is every tag page and feed, /blog/tag/*, one path for billing:
+#
+#   make bust-cache tags
 #
 # Everything, which counts as a single path for billing and is usually the better
 # deal than listing more than a handful:
@@ -611,11 +618,19 @@ built_pages = $(sort $(patsubst $(dest_$(1))/%/index.html,%,$(wildcard $(dest_$(
 # The paths a page brings beside its own. The blog lives on the main site only.
 bust_with_blog := / /index.html /feed.xml
 
+# The paths a page stands for in place of its own /<page>/ and /<page>/index.html.
+# The tag pages and feeds live in blog/tag/, on the main site only.
+bust_only_tags := /blog/tag/*
+
 # The words of $(1) in order, each once
 uniq = $(if $(1),$(firstword $(1)) $(call uniq,$(filter-out $(firstword $(1)),$(1))))
 
+# The tag pages and feeds that list the post at the URL path $(1), such as
+# blog/2026/08/10/claude-workflow-pt.-2.html; none for any other page.
+post_tag_paths = $(foreach t,$(shell $(RUBY) ruby scripts/post-tags.rb $(1)),/blog/tag/$(t).html /blog/tag/$(t).xml)
+
 # Each page's paths and the paths it brings, then PATHS, each path once
-BUST_PATHS = $(strip $(call uniq,$(foreach p,$(PAGES),$(if $(filter %.html,$(p)),/$(p),/$(p)/ /$(p)/index.html) $(bust_with_$(p))) $(PATHS)))
+BUST_PATHS = $(strip $(call uniq,$(foreach p,$(PAGES),$(or $(bust_only_$(p)),$(if $(filter %.html,$(p)),/$(p) $(if $(filter blog/%,$(p)),$(call post_tag_paths,$(p))),/$(p)/ /$(p)/index.html)) $(bust_with_$(p))) $(PATHS)))
 
 # The page words are goals too: each does nothing itself, as a site does not.
 ifneq ($(PAGES),)

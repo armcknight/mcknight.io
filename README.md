@@ -86,9 +86,11 @@ make bust-cache blog blog/2026/08/10/title-of-the-post.html
 ```
 
 The date in the filename sets the post's URL, so rename it if the draft has been
-sitting a while. Six cache keys for one post: the page `blog` brings the blog
-index and the home page, which lists the three most recent, each reachable in two
-forms, and the feed; the post itself is the last.
+sitting a while. The page `blog` brings the blog index and the home page, which
+lists the three most recent, each reachable in two forms, and the feed. The post
+brings itself and the page and feed of each of its tags, which
+`scripts/post-tags.rb` reads from its front matter. `make bust-cache tags` busts
+every tag page and feed, `/blog/tag/*`, for when tags change across many posts.
 
 To preview a draft before moving it, build with drafts included:
 
@@ -637,6 +639,7 @@ own `src_`, `dest_`, `port_`, `stamp_`, `log_` and `label_` entries.
 | `scripts/new-post.sh` | Creates a post from a title, front matter and date filled in |
 | `scripts/generate-resume.rb` | Writes a resume's `.tex` from `_data/` and its entry in `resume/selections.yml`, through `resume/resume.tex.erb` |
 | `scripts/fetch-releases.rb` | Generates `_data/releases.yml` and `_data/activity.yml` |
+| `scripts/post-tags.rb` | Prints a post's tags as its tag pages and feeds are named, for `make bust-cache` |
 | `.github/workflows/scheduled-refresh.yml` | Runs `make releases` on a schedule (four times a day) and on a `release-published` dispatch, and deploys when it changed |
 | `scripts/scheduled-refresh/` | The workflow's steps: refresh the data and say what changed, commit `releases.yml`, deploy and push the stamp |
 | `travel/` | The travel.mcknight.io site: its own config, data, page and scripts |
