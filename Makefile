@@ -504,6 +504,26 @@ check-clean: ## Fail unless the working tree is clean (a deploy prerequisite)
 		exit 1; \
 	fi
 
+# Refuses to deploy files that origin/main does not have. The scheduled refresh
+# deploys origin/main, so anything deployed from here but not pushed vanishes
+# from the live site at its next run; and a checkout behind origin/main would
+# take down what was pushed since. It compares files, not commits: the commits
+# that only record a deploy in a DEPLOYED stamp change nothing that is served,
+# so they may stay unpushed. It fetches main itself and compares with
+# FETCH_HEAD, because the workflow's checkout has no upstream branch.
+.PHONY: check-pushed
+check-pushed: ## Fail unless this commit's files match origin/main's, stamps aside (a deploy prerequisite)
+	@git fetch --quiet origin main || { echo "Refusing to deploy: could not fetch origin/main to compare with."; exit 1; }; \
+	differs=$$(git diff --name-only FETCH_HEAD HEAD -- . ':!DEPLOYED' ':!*/DEPLOYED'); \
+	if [ -n "$$differs" ]; then \
+		echo "Refusing to deploy: these files differ from origin/main ($$(git rev-list --count FETCH_HEAD..HEAD) commits ahead, $$(git rev-list --count HEAD..FETCH_HEAD) behind):"; \
+		echo "$$differs" | sed 's/^/  /'; \
+		echo; \
+		echo "The scheduled refresh deploys origin/main, so what is deployed from here"; \
+		echo "but not pushed vanishes at its next run. Pull, push, rebuild, then deploy."; \
+		exit 1; \
+	fi
+
 # Uploads a built site and records what is live.
 #
 #   make deploy              mcknight.io, from _site/
@@ -522,7 +542,9 @@ check-clean: ## Fail unless the working tree is clean (a deploy prerequisite)
 # names, so it names the commit just before the one that records it.
 #
 # `deploy` uploads whatever `build` last produced; it does not build for you.
-# The commit it makes is local — push it yourself.
+# It first needs a clean tree (check-clean) and the files of origin/main
+# (check-pushed), so push before you deploy. The commit it makes is local — push
+# it yourself; check-pushed lets it stay unpushed, as it changes only a stamp.
 #
 # It clears the site's versioned stylesheets and scripts from CloudFront (see
 # versioned_<site> above), but the pages themselves are still the old ones
@@ -531,7 +553,7 @@ check-clean: ## Fail unless the working tree is clean (a deploy prerequisite)
 # The sequence lives in scripts/deploy-site.sh, because it is a sequence with
 # conditions in it and would be unreadable folded onto one line per site.
 .PHONY: deploy
-deploy: _logs-dir check-clean ## <site> Upload a built site, then stamp and commit what is live
+deploy: _logs-dir check-clean check-pushed ## <site> Upload a built site, then stamp and commit what is live
 	@$(foreach s,$(SELECTED),test -n "$(bucket_$(s))" || { echo "No bucket is recorded for $(label_$(s)). Set bucket_$(s) in the Makefile once it exists."; exit 1; };)
 	@$(foreach s,$(SELECTED),test -n "$(dist_$(s))" || { echo "No CloudFront distribution is recorded for $(label_$(s)). Set dist_$(s) in the Makefile once it exists."; exit 1; };)
 	$(foreach s,$(SELECTED),scripts/deploy-site.sh "$(s)" "$(label_$(s))" "$(dest_$(s))" "$(bucket_$(s))" "$(stamp_$(s))" && aws --profile armcknight cloudfront create-invalidation --distribution-id $(dist_$(s)) --paths $(versioned_$(s)) > /dev/null && echo "cleared $(versioned_$(s)) from CloudFront for $(label_$(s))";)

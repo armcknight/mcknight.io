@@ -45,7 +45,10 @@ Three steps, and **none of them implies another**:
 `deploy` uploads whatever is already sitting in the output directory, so
 deploying without building first ships the *previous* build. It refuses to run from a dirty
 working tree, because the commit hash it records could not otherwise describe
-what was uploaded.
+what was uploaded. It also refuses when the commit's files differ from
+`origin/main`'s, `DEPLOYED` stamps aside: the scheduled refresh deploys
+`origin/main`, so anything deployed but not pushed would vanish at its next run.
+Push first.
 
 ### What is live
 
@@ -81,6 +84,7 @@ $EDITOR blog/_drafts/$(date +%F)-title-of-the-post.md
 git mv blog/_drafts/2026-08-10-title-of-the-post.md blog/_posts/
 make build
 git add -A && git commit -m "add a post"
+git push
 make deploy
 make bust-cache blog blog/2026/08/10/title-of-the-post.html
 ```
@@ -106,6 +110,7 @@ own `GEM_HOME` in the tmux server environment, and every pane inherits it.)
 ```
 make releases
 git add _data/releases.yml && git commit -m "refresh release data"
+git push
 make build && make deploy
 make bust-cache PATHS="/projects/ /projects/index.html"
 ```
@@ -148,6 +153,7 @@ git submodule update --init                  # once per clone
 git -C resume pull                           # or commit the change in resume/
 make website-resumes   # regenerates the CV and iOS resume, copies each, and its print copy, into assets/pdf/
 git add resume assets/pdf && git commit -m "update resume"
+git push
 make build && make deploy
 make bust-cache PATHS="/assets/pdf/*"
 ```
