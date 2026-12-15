@@ -81,8 +81,10 @@ experience:
       - tools: [Claude Code, SPM, XcodeGen, CocoaPods, Carthage, SwiftLint, clang-format, Codecov, pre-commit, Fastlane, Arkana]
       - infrastructure: [GitHub Actions, Redash, SauceLabs, TestFlight, Linear]
     deliverables:
+      - name: Junior for iOS
+        description: native mobile app for interfacing with Sentry's open source multiplayer AI chat bot
       - name: Seer for iOS and macOS # listed as the top item for anthropic resumes
-        description: proposed and built native apps to manage our agentic offerings
+        description: proposed and built native apps to manage Sentry's autofix product
       - name: Sentry Cocoa SDK
         url: https://github.com/getsentry/sentry-cocoa
         description: app monitoring SDK for Sentry (200K orgs, 1M+ developers)
@@ -91,8 +93,8 @@ experience:
           - Built User Feedback widget, the first user-facing UI shipped in Sentry Cocoa SDK
           - Parallelized release CI job from 35 to 5; split test suites to fix statefulness issues
           - Built demo apps for SDK and Sales teams flexible enough to simulate any customer configuration
-      - name: Billing # not shown on zillow resume
-        description: platformized legacy Python backend for teams to self-serve how they charge for features
+#      - name: Billing # not shown for zillow, apple
+#        description: platformized legacy Python backend for teams to self-serve how they charge for features
 
   - id: specto
     start: November 2019
