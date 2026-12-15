@@ -28,6 +28,16 @@ if i then take that C-to-A cable and plug the C end into the keyboard and the A 
 
 but it still can't send a wakeup signal to the laptop, which i like to use in clamshell mode so it can sit out of the way on my desk, upright in a twelvesouth stand
 
+later, the KVM suddenly stopped sending my keyboard and trackpad to the mac mini after i raised my computer. i must've knocked some of the cables loose that route underneath my desk
+
+the mac mini couldn't see the KVM at all: no hub, no devices, nothing. the KVM's indicator light looked the same as always, so it gave no hint
+
+i reversed the cable between the KVM and the mac mini: one end has a USB-C/thunderbolt-to-USB-A adapter on it, so i plugged that end into the back of the mac mini and the plain USB-C end into the KVM. the trackpad came back, but the kinesis still didn't
+
+the kinesis still worked fine on my work machine on the other side of the KVM, so the keyboard and its cable weren't the problem
+
+after reseating the cables once more, everything came back at once: both of the KVM's hubs, then the kinesis, then the trackpad. a loose cable, after all
+
 # home charging station
 
 while we're here, let's talk about the other main usage of USB in my home, our family's device charging station
