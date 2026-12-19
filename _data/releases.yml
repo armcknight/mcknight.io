@@ -34,10 +34,10 @@ Forgery:
   url: https://github.com/armcknight/homebrew-tools/releases/tag/forgery-1.0.1
   tag: forgery-1.0.1
 superlinear:
-  version: 3.0.0
+  version: 3.1.0
   date: '2026-12-19'
-  url: https://github.com/armcknight/homebrew-tools/releases/tag/superlinear-3.0.0
-  tag: superlinear-3.0.0
+  url: https://github.com/armcknight/homebrew-tools/releases/tag/superlinear-3.1.0
+  tag: superlinear-3.1.0
 templatr:
   version: 4.0.0
   date: '2026-12-19'
