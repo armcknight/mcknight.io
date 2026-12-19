@@ -39,10 +39,10 @@ superlinear:
   url: https://github.com/armcknight/homebrew-tools/releases/tag/superlinear-2.0.0
   tag: superlinear-2.0.0
 templatr:
-  version: 3.4.0
+  version: 3.4.1
   date: '2026-12-19'
-  url: https://github.com/armcknight/templatr/releases/tag/v3.4.0
-  tag: v3.4.0
+  url: https://github.com/armcknight/templatr/releases/tag/v3.4.1
+  tag: v3.4.1
 workflows:
   version: 4.5.0
   date: '2026-12-19'
